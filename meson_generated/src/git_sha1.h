@@ -1,1 +1,1 @@
-#define MESA_GIT_SHA1 " (git-535ba040d5)"
+#define MESA_GIT_SHA1 " (git-243fdf1709)"

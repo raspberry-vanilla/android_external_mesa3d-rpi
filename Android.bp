@@ -54,7 +54,6 @@ cc_library_shared {
         "src/mesa",
         "src/mesa/glapi/es2api",
     ],
-    soc_specific: true,
     relative_install_path: "egl",
     defaults: ["mesa3d-rpi-defaults"],
 }
@@ -136,7 +135,6 @@ cc_library_shared {
         "src/gallium/winsys",
         "src/mesa",
     ],
-    soc_specific: true,
     defaults: ["mesa3d-rpi-defaults"],
 }
 
@@ -300,7 +298,10 @@ cc_library_static {
         "-pthread",
         "-std=c++17",
     ],
-    shared_libs: ["libz"],
+    shared_libs: [
+        "liblog",
+        "libz",
+    ],
     local_include_dirs: [
         "include",
         "meson_generated/src",
@@ -1797,7 +1798,6 @@ cc_library_shared {
         "src/mesa",
         "src/mesa/glapi/es1api",
     ],
-    soc_specific: true,
     relative_install_path: "egl",
     defaults: ["mesa3d-rpi-defaults"],
 }
@@ -1834,7 +1834,6 @@ cc_library_shared {
         "src/gbm/main",
         "src/loader",
     ],
-    soc_specific: true,
     export_include_dirs: ["src/gbm/main"],
     defaults: ["mesa3d-rpi-defaults"],
 }
@@ -1882,7 +1881,6 @@ cc_library_shared {
         "src/loader",
         "src/mesa",
     ],
-    soc_specific: true,
     defaults: ["mesa3d-rpi-defaults"],
 }
 
@@ -1953,7 +1951,6 @@ cc_library_shared {
         "src/loader",
         "src/mesa",
     ],
-    soc_specific: true,
     relative_install_path: "egl",
     header_libs: ["libnativebase_headers"],
     defaults: ["mesa3d-rpi-defaults"],
@@ -2071,7 +2068,6 @@ cc_library_shared {
         "src/vulkan/util",
         "src/vulkan/wsi",
     ],
-    soc_specific: true,
     relative_install_path: "hw",
     defaults: ["mesa3d-rpi-defaults"],
 }
@@ -2090,7 +2086,10 @@ cc_library_static {
         "-DXXH_FORCE_MEMORY_ACCESS=0",
         "-pthread",
     ],
-    shared_libs: ["libsync"],
+    shared_libs: [
+        "libcutils",
+        "libsync",
+    ],
     local_include_dirs: [
         "include",
         "meson_generated/src",
@@ -2135,6 +2134,7 @@ cc_library_static {
         "-Wgnu-pointer-arith",
         "-pthread",
     ],
+    shared_libs: ["libcutils"],
     local_include_dirs: [
         "include",
         "meson_generated/src",
@@ -2187,6 +2187,7 @@ cc_library_static {
         "-Wgnu-pointer-arith",
         "-pthread",
     ],
+    shared_libs: ["libcutils"],
     local_include_dirs: [
         "include",
         "meson_generated/src",
@@ -2324,6 +2325,7 @@ cc_library_static {
         "-Wgnu-pointer-arith",
         "-pthread",
     ],
+    shared_libs: ["libcutils"],
     local_include_dirs: [
         "include",
         "meson_generated/src",
@@ -2441,6 +2443,7 @@ cc_library_static {
         "-pthread",
     ],
     shared_libs: [
+        "libcutils",
         "libnativewindow",
         "libsync",
     ],
@@ -2573,6 +2576,7 @@ cc_library_static {
         "-pthread",
     ],
     shared_libs: [
+        "libcutils",
         "libnativewindow",
         "libsync",
     ],
@@ -2762,6 +2766,7 @@ cc_defaults {
 
 cc_defaults {
     name: "mesa3d-rpi-raw-defaults",
+    vendor: true,
     product_variables: {
         platform_sdk_version: {
             cflags: ["-DANDROID_API_LEVEL=%d"],
